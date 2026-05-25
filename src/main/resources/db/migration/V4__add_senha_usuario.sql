@@ -1,0 +1,7 @@
+ALTER TABLE usuarios ADD senha VARCHAR2(255);
+
+UPDATE usuarios
+SET senha = '$2a$10$8sR2UOC6ecUSdLoSYsgpIeoEjnggV3sl8G70gXhVb91kVyA67Eii6'
+WHERE senha IS NULL;
+
+ALTER TABLE usuarios MODIFY senha VARCHAR2(255) NOT NULL;
